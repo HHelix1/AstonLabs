@@ -1,0 +1,14 @@
+com\example\userservice\api\dto\UserRequest.class
+com\example\userservice\api\service\EmailAlreadyExistsException.class
+com\example\userservice\Main.class
+com\example\userservice\dao\UserDao.class
+com\example\userservice\api\controller\UserController.class
+com\example\userservice\UserServiceApplication.class
+com\example\userservice\service\UserService.class
+com\example\userservice\api\controller\ApiExceptionHandler.class
+com\example\userservice\dao\UserDao$DataAccessException.class
+com\example\userservice\api\dto\UserResponse.class
+com\example\userservice\api\service\UserApiService.class
+com\example\userservice\entity\User.class
+com\example\userservice\repository\UserRepository.class
+com\example\userservice\api\service\UserNotFoundException.class
