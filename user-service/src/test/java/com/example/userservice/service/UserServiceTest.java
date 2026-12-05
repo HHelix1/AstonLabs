@@ -2,6 +2,7 @@ package com.example.userservice.service;
 
 import com.example.userservice.dao.UserDao;
 import com.example.userservice.entity.User;
+import com.example.userservice.messaging.UserEventPublisher;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,6 +26,9 @@ class UserServiceTest {
 
     @Mock
     private UserDao userDao;
+
+    @Mock
+    private UserEventPublisher userEventPublisher;
 
     @InjectMocks
     private UserService userService;
@@ -164,6 +168,7 @@ class UserServiceTest {
     @Test
     @DisplayName("deleteUser(): должен вызывать delete у DAO при валидном ID")
     void deleteUser_shouldCallDaoDelete_whenIdIsValid() {
+        when(userDao.findById(10L)).thenReturn(Optional.of(new User("Удаляемый", "delete@example.com", 25)));
         when(userDao.delete(10L)).thenReturn(true);
 
         boolean result = userService.deleteUser(10L);

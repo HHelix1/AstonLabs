@@ -2,6 +2,9 @@ package com.example.userservice.service;
 
 import com.example.userservice.dao.UserDao;
 import com.example.userservice.entity.User;
+import com.example.userservice.messaging.UserEvent;
+import com.example.userservice.messaging.UserEventPublisher;
+import com.example.userservice.messaging.UserOperation;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,15 +13,19 @@ import java.util.Optional;
 @Service
 public class UserService {
     private final UserDao userDao;
+    private final UserEventPublisher userEventPublisher;
 
-    public UserService(UserDao userDao) {
+    public UserService(UserDao userDao, UserEventPublisher userEventPublisher) {
         this.userDao = userDao;
+        this.userEventPublisher = userEventPublisher;
     }
 
     public User createUser(String name, String email, int age) {
         validate(name, email, age);
         User user = new User(name.trim(), email.trim(), age);
-        return userDao.create(user);
+        User created = userDao.create(user);
+        userEventPublisher.publish(new UserEvent(UserOperation.CREATED, created.getEmail()));
+        return created;
     }
 
     public Optional<User> getUserById(long id) {
@@ -38,7 +45,15 @@ public class UserService {
 
     public boolean deleteUser(long id) {
         validateId(id);
-        return userDao.delete(id);
+        Optional<User> user = userDao.findById(id);
+        if (user.isEmpty()) {
+            return false;
+        }
+        boolean deleted = userDao.delete(id);
+        if (deleted) {
+            userEventPublisher.publish(new UserEvent(UserOperation.DELETED, user.get().getEmail()));
+        }
+        return deleted;
     }
 
     private void validateId(long id) {

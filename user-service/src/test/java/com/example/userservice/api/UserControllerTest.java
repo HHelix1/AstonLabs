@@ -1,6 +1,8 @@
 package com.example.userservice.api;
 
 import com.example.userservice.entity.User;
+import com.example.userservice.messaging.UserEventPublisher;
+import com.example.userservice.messaging.UserOperation;
 import com.example.userservice.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -10,12 +12,15 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -33,6 +38,9 @@ class UserControllerTest {
 
     @Autowired
     private UserRepository userRepository;
+
+    @MockBean
+    private UserEventPublisher userEventPublisher;
 
     @BeforeEach
     void cleanDatabase() {
@@ -53,6 +61,9 @@ class UserControllerTest {
                 .andExpect(jsonPath("$.email").value("ivan@example.com"))
                 .andExpect(jsonPath("$.age").value(28))
                 .andExpect(jsonPath("$.createdAt", notNullValue()));
+
+        verify(userEventPublisher).publish(argThat(event ->
+                event.operation() == UserOperation.CREATED && event.email().equals("ivan@example.com")));
     }
 
     @Test
@@ -103,6 +114,8 @@ class UserControllerTest {
                 .andExpect(status().isNoContent());
 
         assertFalse(userRepository.existsById(user.getId()));
+        verify(userEventPublisher).publish(argThat(event ->
+                event.operation() == UserOperation.DELETED && event.email().equals("delete@example.com")));
     }
 
     @Test

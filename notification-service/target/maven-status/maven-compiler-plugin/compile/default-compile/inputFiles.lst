@@ -1,0 +1,9 @@
+C:\Users\user\Desktop\user-service-notification\notification-service\src\main\java\com\example\notificationservice\api\dto\NotificationRequest.java
+C:\Users\user\Desktop\user-service-notification\notification-service\src\main\java\com\example\notificationservice\api\dto\NotificationResponse.java
+C:\Users\user\Desktop\user-service-notification\notification-service\src\main\java\com\example\notificationservice\api\NotificationController.java
+C:\Users\user\Desktop\user-service-notification\notification-service\src\main\java\com\example\notificationservice\event\UserEvent.java
+C:\Users\user\Desktop\user-service-notification\notification-service\src\main\java\com\example\notificationservice\event\UserOperation.java
+C:\Users\user\Desktop\user-service-notification\notification-service\src\main\java\com\example\notificationservice\messaging\KafkaTopicConfiguration.java
+C:\Users\user\Desktop\user-service-notification\notification-service\src\main\java\com\example\notificationservice\messaging\UserEventKafkaListener.java
+C:\Users\user\Desktop\user-service-notification\notification-service\src\main\java\com\example\notificationservice\NotificationServiceApplication.java
+C:\Users\user\Desktop\user-service-notification\notification-service\src\main\java\com\example\notificationservice\service\EmailNotificationService.java

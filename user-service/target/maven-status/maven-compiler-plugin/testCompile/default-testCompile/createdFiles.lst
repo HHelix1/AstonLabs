@@ -1,3 +1,4 @@
 com\example\userservice\api\UserControllerTest.class
 com\example\userservice\service\UserServiceTest.class
 com\example\userservice\dao\UserDaoIntegrationTest.class
+com\example\userservice\messaging\UserEventPublisherIntegrationTest.class

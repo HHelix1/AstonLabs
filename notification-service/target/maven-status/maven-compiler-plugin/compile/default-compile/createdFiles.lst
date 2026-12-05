@@ -1,0 +1,9 @@
+com\example\notificationservice\service\EmailNotificationService.class
+com\example\notificationservice\messaging\UserEventKafkaListener.class
+com\example\notificationservice\api\dto\NotificationRequest.class
+com\example\notificationservice\messaging\KafkaTopicConfiguration.class
+com\example\notificationservice\api\dto\NotificationResponse.class
+com\example\notificationservice\api\NotificationController.class
+com\example\notificationservice\event\UserOperation.class
+com\example\notificationservice\NotificationServiceApplication.class
+com\example\notificationservice\event\UserEvent.class

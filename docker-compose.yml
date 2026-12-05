@@ -1,0 +1,15 @@
+services:
+  kafka:
+    image: apache/kafka:4.4.0
+    container_name: user-notification-kafka
+    ports:
+      - "9092:9092"
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: user-notification-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    restart: unless-stopped
