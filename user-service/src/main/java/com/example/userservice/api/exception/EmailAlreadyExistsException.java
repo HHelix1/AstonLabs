@@ -1,4 +1,4 @@
-package com.example.userservice.api.service;
+package com.example.userservice.api.exception;
 
 public class EmailAlreadyExistsException extends RuntimeException {
     public EmailAlreadyExistsException(String email) {

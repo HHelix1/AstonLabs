@@ -47,6 +47,16 @@ class UserControllerTest {
         userRepository.deleteAll();
     }
 
+
+    @Test
+    @DisplayName("Swagger публикует OpenAPI-документацию")
+    void openApiDocumentationIsAvailable() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.info.title").value("User Service API"))
+                .andExpect(jsonPath("$.paths['/api/users']").exists());
+    }
+
     @Test
     @DisplayName("POST создает пользователя и возвращает DTO")
     void createUser() throws Exception {
@@ -60,7 +70,11 @@ class UserControllerTest {
                 .andExpect(jsonPath("$.name").value("Иван Иванов"))
                 .andExpect(jsonPath("$.email").value("ivan@example.com"))
                 .andExpect(jsonPath("$.age").value(28))
-                .andExpect(jsonPath("$.createdAt", notNullValue()));
+                .andExpect(jsonPath("$.createdAt", notNullValue()))
+                .andExpect(jsonPath("$._links.self.href", notNullValue()))
+                .andExpect(jsonPath("$._links.users.href", notNullValue()))
+                .andExpect(jsonPath("$._links.update.href", notNullValue()))
+                .andExpect(jsonPath("$._links.delete.href", notNullValue()));
 
         verify(userEventPublisher).publish(argThat(event ->
                 event.operation() == UserOperation.CREATED && event.email().equals("ivan@example.com")));
@@ -87,7 +101,9 @@ class UserControllerTest {
         mockMvc.perform(get("/api/users/{id}", user.getId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(user.getId()))
-                .andExpect(jsonPath("$.name").value("Ольга"));
+                .andExpect(jsonPath("$.name").value("Ольга"))
+                .andExpect(jsonPath("$._links.self.href", notNullValue()))
+                .andExpect(jsonPath("$._links.users.href", notNullValue()));
     }
 
     @Test

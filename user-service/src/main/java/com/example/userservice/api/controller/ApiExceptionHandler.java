@@ -1,7 +1,7 @@
 package com.example.userservice.api.controller;
 
-import com.example.userservice.api.service.EmailAlreadyExistsException;
-import com.example.userservice.api.service.UserNotFoundException;
+import com.example.userservice.api.exception.EmailAlreadyExistsException;
+import com.example.userservice.api.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;

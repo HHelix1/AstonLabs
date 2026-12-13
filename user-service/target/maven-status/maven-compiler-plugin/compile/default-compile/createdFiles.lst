@@ -1,6 +1,6 @@
 com\example\userservice\api\dto\UserRequest.class
+com\example\userservice\api\service\UserApiServiceImpl.class
 com\example\userservice\messaging\UserOperation.class
-com\example\userservice\api\service\EmailAlreadyExistsException.class
 com\example\userservice\Main.class
 com\example\userservice\dao\UserDao.class
 com\example\userservice\messaging\UserEvent.class
@@ -17,4 +17,6 @@ com\example\userservice\api\service\UserApiService.class
 com\example\userservice\entity\User.class
 com\example\userservice\messaging\UserEventPublisher.class
 com\example\userservice\repository\UserRepository.class
-com\example\userservice\api\service\UserNotFoundException.class
+com\example\userservice\api\exception\UserNotFoundException.class
+com\example\userservice\service\UserServiceImpl.class
+com\example\userservice\api\exception\EmailAlreadyExistsException.class
