@@ -8,12 +8,14 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
+
 @Component
 public class KafkaUserEventPublisher implements UserEventPublisher {
     private static final Logger logger = LoggerFactory.getLogger(KafkaUserEventPublisher.class);
 
     private final KafkaTemplate<String, UserEvent> kafkaTemplate;
     private final String topic;
+
 
     public KafkaUserEventPublisher(
             KafkaTemplate<String, UserEvent> kafkaTemplate,
@@ -22,6 +24,7 @@ public class KafkaUserEventPublisher implements UserEventPublisher {
         this.kafkaTemplate = kafkaTemplate;
         this.topic = topic;
     }
+
 
     @Override
     public void publish(UserEvent event) {

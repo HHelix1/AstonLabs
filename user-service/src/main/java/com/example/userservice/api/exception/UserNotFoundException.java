@@ -1,4 +1,4 @@
-package com.example.userservice.api.service;
+package com.example.userservice.api.exception;
 
 public class UserNotFoundException extends RuntimeException {
     public UserNotFoundException(Long id) {

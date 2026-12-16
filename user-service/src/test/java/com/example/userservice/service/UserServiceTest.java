@@ -1,6 +1,7 @@
 package com.example.userservice.service;
 
 import com.example.userservice.dao.UserDao;
+import com.example.userservice.service.UserServiceImpl;
 import com.example.userservice.entity.User;
 import com.example.userservice.messaging.UserEventPublisher;
 import org.junit.jupiter.api.DisplayName;
@@ -31,7 +32,7 @@ class UserServiceTest {
     private UserEventPublisher userEventPublisher;
 
     @InjectMocks
-    private UserService userService;
+    private UserServiceImpl userService;
 
     @Test
     @DisplayName("createUser(): должен валидировать, обрезать пробелы и сохранять пользователя через DAO")

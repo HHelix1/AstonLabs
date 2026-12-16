@@ -1,10 +1,14 @@
+
 package com.example.notificationservice;
 
 import com.example.notificationservice.event.UserEvent;
 import com.example.notificationservice.event.UserOperation;
-import com.icegreen.greenmail.util.ServerSetupTest;
+import com.icegreen.greenmail.util.GreenMail;
+import com.icegreen.greenmail.util.ServerSetup;
 import jakarta.mail.Message;
 import jakarta.mail.internet.MimeMessage;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -16,8 +20,6 @@ import org.springframework.kafka.config.KafkaListenerEndpointRegistry;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
-import com.icegreen.greenmail.util.GreenMail;
-import org.junit.jupiter.api.AfterAll;
 
 import java.time.Duration;
 import java.util.Arrays;
@@ -39,17 +41,20 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 )
 class NotificationIntegrationTest {
 
-    private static final GreenMail greenMail = startGreenMail();
+    private static final int SMTP_PORT = 3025;
 
-    private static GreenMail startGreenMail() {
-        GreenMail mail = new GreenMail(ServerSetupTest.SMTP.dynamicPort());
-        mail.start();
-        return mail;
+    private static final GreenMail GREEN_MAIL = new GreenMail(
+            new ServerSetup(SMTP_PORT, "127.0.0.1", ServerSetup.PROTOCOL_SMTP)
+    );
+
+    @BeforeAll
+    static void startGreenMail() {
+        GREEN_MAIL.start();
     }
 
     @AfterAll
     static void stopGreenMail() {
-        greenMail.stop();
+        GREEN_MAIL.stop();
     }
 
     @Autowired
@@ -64,7 +69,7 @@ class NotificationIntegrationTest {
     @DynamicPropertySource
     static void configureMail(DynamicPropertyRegistry registry) {
         registry.add("spring.mail.host", () -> "127.0.0.1");
-        registry.add("spring.mail.port", () -> greenMail.getSmtp().getPort());
+        registry.add("spring.mail.port", () -> SMTP_PORT);
         registry.add("spring.mail.properties.mail.smtp.auth", () -> "false");
         registry.add("app.mail.from", () -> "no-reply@yoursite.local");
     }
@@ -134,17 +139,21 @@ class NotificationIntegrationTest {
     }
 
     private void waitForKafkaListener() {
-        var listener = kafkaListenerEndpointRegistry.getListenerContainer("notification-user-events-listener");
+        var listener = kafkaListenerEndpointRegistry.getListenerContainer(
+                "notification-user-events-listener"
+        );
         assertNotNull(listener);
         ContainerTestUtils.waitForAssignment(listener, 1);
     }
 
     private void assertEmailReceived(String recipient, String subject, String body) {
         await().atMost(Duration.ofSeconds(15)).untilAsserted(() -> {
-            MimeMessage message = Arrays.stream(greenMail.getReceivedMessages())
+            MimeMessage message = Arrays.stream(GREEN_MAIL.getReceivedMessages())
                     .filter(candidate -> hasRecipient(candidate, recipient))
                     .findFirst()
-                    .orElseThrow(() -> new AssertionError("Email for " + recipient + " was not received"));
+                    .orElseThrow(() -> new AssertionError(
+                            "Email for " + recipient + " was not received"
+                    ));
 
             assertEquals(subject, message.getSubject());
             assertEquals(body, String.valueOf(message.getContent()).trim());
