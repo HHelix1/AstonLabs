@@ -10,28 +10,16 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Реализует операции управления пользователями через DAO.
- * После успешного создания или удаления пользователя передаёт соответствующее событие
- * компоненту публикации сообщений.
- */
 @Service
 public class UserServiceImpl implements UserService {
     private final UserDao userDao;
     private final UserEventPublisher userEventPublisher;
 
-    /**
-     * Создаёт сервис управления пользователями.
-     *
-     * @param userDao компонент доступа к данным пользователей
-     * @param userEventPublisher компонент публикации событий пользователей
-     */
     public UserServiceImpl(UserDao userDao, UserEventPublisher userEventPublisher) {
         this.userDao = userDao;
         this.userEventPublisher = userEventPublisher;
     }
 
-    /** {@inheritDoc} */
     @Override
     public User createUser(String name, String email, int age) {
         validate(name, email, age);
@@ -41,20 +29,17 @@ public class UserServiceImpl implements UserService {
         return created;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Optional<User> getUserById(long id) {
         validateId(id);
         return userDao.findById(id);
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<User> getAllUsers() {
         return userDao.findAll();
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean updateUser(long id, String name, String email, int age) {
         validateId(id);
@@ -62,7 +47,6 @@ public class UserServiceImpl implements UserService {
         return userDao.update(id, name.trim(), email.trim(), age);
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean deleteUser(long id) {
         validateId(id);
@@ -77,19 +61,13 @@ public class UserServiceImpl implements UserService {
         return deleted;
     }
 
-    /**
-     * Проверяет, что идентификатор пользователя является положительным.
-     *
-     * @param id проверяемый идентификатор
-     * @throws IllegalArgumentException если идентификатор меньше или равен нулю
-     */
     private void validateId(long id) {
         if (id <= 0) {
             throw new IllegalArgumentException("ID пользователя должен быть положительным числом");
         }
     }
 
-    /** {@inheritDoc} */
+
     @Override
     public void validate(String name, String email, int age) {
         if (name == null || name.isBlank() || name.trim().length() > 100) {

@@ -18,8 +18,7 @@ public class EmailNotificationServiceImpl implements EmailNotificationService {
         this.mailSender = mailSender;
         this.from = from;
     }
-
-    /** {@inheritDoc} */
+    
     @Override
     public void send(UserOperation operation, String email) {
         SimpleMailMessage message = new SimpleMailMessage();
