@@ -19,4 +19,5 @@ com\example\userservice\messaging\UserEventPublisher.class
 com\example\userservice\repository\UserRepository.class
 com\example\userservice\api\exception\UserNotFoundException.class
 com\example\userservice\service\UserServiceImpl.class
+com\example\userservice\messaging\package-info.class
 com\example\userservice\api\exception\EmailAlreadyExistsException.class

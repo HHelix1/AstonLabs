@@ -1,3 +1,4 @@
+com\example\notificationservice\messaging\package-info.class
 com\example\notificationservice\service\EmailNotificationService.class
 com\example\notificationservice\service\EmailNotificationServiceImpl.class
 com\example\notificationservice\messaging\UserEventKafkaListener.class

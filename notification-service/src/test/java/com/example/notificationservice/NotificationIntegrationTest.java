@@ -1,15 +1,13 @@
-
 package com.example.notificationservice;
 
 import com.example.notificationservice.event.UserEvent;
 import com.example.notificationservice.event.UserOperation;
-import com.icegreen.greenmail.util.GreenMail;
-import com.icegreen.greenmail.util.ServerSetup;
+import com.icegreen.greenmail.junit5.GreenMailExtension;
+import com.icegreen.greenmail.util.ServerSetupTest;
 import jakarta.mail.Message;
 import jakarta.mail.internet.MimeMessage;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -40,22 +38,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         bootstrapServersProperty = "spring.kafka.bootstrap-servers"
 )
 class NotificationIntegrationTest {
-
-    private static final int SMTP_PORT = 3025;
-
-    private static final GreenMail GREEN_MAIL = new GreenMail(
-            new ServerSetup(SMTP_PORT, "127.0.0.1", ServerSetup.PROTOCOL_SMTP)
-    );
-
-    @BeforeAll
-    static void startGreenMail() {
-        GREEN_MAIL.start();
-    }
-
-    @AfterAll
-    static void stopGreenMail() {
-        GREEN_MAIL.stop();
-    }
+    @RegisterExtension
+    static final GreenMailExtension greenMail = new GreenMailExtension(ServerSetupTest.SMTP);
 
     @Autowired
     private KafkaTemplate<String, UserEvent> kafkaTemplate;
@@ -69,7 +53,7 @@ class NotificationIntegrationTest {
     @DynamicPropertySource
     static void configureMail(DynamicPropertyRegistry registry) {
         registry.add("spring.mail.host", () -> "127.0.0.1");
-        registry.add("spring.mail.port", () -> SMTP_PORT);
+        registry.add("spring.mail.port", ServerSetupTest.SMTP::getPort);
         registry.add("spring.mail.properties.mail.smtp.auth", () -> "false");
         registry.add("app.mail.from", () -> "no-reply@yoursite.local");
     }
@@ -85,7 +69,7 @@ class NotificationIntegrationTest {
         assertEmailReceived(
                 email,
                 "Ваш аккаунт создан",
-                "Здравствуйте! Ваш аккаунт на сайте ваш сайт был успешно создан."
+                "Здравствуйте! Ваш аккаунт на сайте был успешно создан."
         );
     }
 
@@ -117,7 +101,7 @@ class NotificationIntegrationTest {
         assertEmailReceived(
                 email,
                 "Ваш аккаунт создан",
-                "Здравствуйте! Ваш аккаунт на сайте ваш сайт был успешно создан."
+                "Здравствуйте! Ваш аккаунт на сайте был успешно создан."
         );
     }
 
@@ -139,21 +123,17 @@ class NotificationIntegrationTest {
     }
 
     private void waitForKafkaListener() {
-        var listener = kafkaListenerEndpointRegistry.getListenerContainer(
-                "notification-user-events-listener"
-        );
+        var listener = kafkaListenerEndpointRegistry.getListenerContainer("notification-user-events-listener");
         assertNotNull(listener);
         ContainerTestUtils.waitForAssignment(listener, 1);
     }
 
     private void assertEmailReceived(String recipient, String subject, String body) {
         await().atMost(Duration.ofSeconds(15)).untilAsserted(() -> {
-            MimeMessage message = Arrays.stream(GREEN_MAIL.getReceivedMessages())
+            MimeMessage message = Arrays.stream(greenMail.getReceivedMessages())
                     .filter(candidate -> hasRecipient(candidate, recipient))
                     .findFirst()
-                    .orElseThrow(() -> new AssertionError(
-                            "Email for " + recipient + " was not received"
-                    ));
+                    .orElseThrow(() -> new AssertionError("Email for " + recipient + " was not received"));
 
             assertEquals(subject, message.getSubject());
             assertEquals(body, String.valueOf(message.getContent()).trim());

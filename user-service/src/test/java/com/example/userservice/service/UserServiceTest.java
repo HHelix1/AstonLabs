@@ -1,7 +1,6 @@
 package com.example.userservice.service;
 
 import com.example.userservice.dao.UserDao;
-import com.example.userservice.service.UserServiceImpl;
 import com.example.userservice.entity.User;
 import com.example.userservice.messaging.UserEventPublisher;
 import org.junit.jupiter.api.DisplayName;
@@ -17,9 +16,16 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Юнит-тесты UserService с использованием JUnit 5 и Mockito")

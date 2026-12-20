@@ -19,6 +19,7 @@ public class EmailNotificationServiceImpl implements EmailNotificationService {
         this.from = from;
     }
 
+    /** {@inheritDoc} */
     @Override
     public void send(UserOperation operation, String email) {
         SimpleMailMessage message = new SimpleMailMessage();
@@ -27,7 +28,7 @@ public class EmailNotificationServiceImpl implements EmailNotificationService {
 
         if (operation == UserOperation.CREATED) {
             message.setSubject("Ваш аккаунт создан");
-            message.setText("Здравствуйте! Ваш аккаунт на сайте ваш сайт был успешно создан.");
+            message.setText("Здравствуйте! Ваш аккаунт на сайте был успешно создан.");
         } else if (operation == UserOperation.DELETED) {
             message.setSubject("Аккаунт удалён");
             message.setText("Здравствуйте! Ваш аккаунт был удалён.");
