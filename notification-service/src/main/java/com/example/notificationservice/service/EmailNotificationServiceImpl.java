@@ -6,11 +6,20 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
+/**
+ * Реализация отправки email-уведомлений через Spring JavaMailSender.
+ */
 @Service
 public class EmailNotificationServiceImpl implements EmailNotificationService {
     private final JavaMailSender mailSender;
     private final String from;
 
+    /**
+     * Создаёт реализацию сервиса отправки писем.
+     *
+     * @param mailSender компонент Spring для отправки email
+     * @param from адрес отправителя, заданный в конфигурации приложения
+     */
     public EmailNotificationServiceImpl(
             JavaMailSender mailSender,
             @Value("${app.mail.from:no-reply@yoursite.local}") String from
@@ -19,6 +28,7 @@ public class EmailNotificationServiceImpl implements EmailNotificationService {
         this.from = from;
     }
 
+    /** {@inheritDoc} */
     @Override
     public void send(UserOperation operation, String email) {
         SimpleMailMessage message = new SimpleMailMessage();

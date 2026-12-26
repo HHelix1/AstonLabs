@@ -133,6 +133,7 @@ mvn -Dtest=UserDaoIntegrationTest test
 mvn clean verify
 ```
 
+
 ## Kafka-события пользователей
 
 При создании или удалении пользователя REST API и консольный сервис публикуют JSON-событие в Kafka topic `user-events`. Формат сообщения:
@@ -145,6 +146,7 @@ mvn clean verify
 ```
 
 Для удаления значение `operation` равно `DELETED`. Обновление пользователя событие не создаёт. Kafka broker по умолчанию ожидается на `localhost:9092`; адрес можно изменить через `KAFKA_BOOTSTRAP_SERVERS`. Имя topic можно изменить через `USER_EVENTS_TOPIC`.
+
 
 ## Swagger / OpenAPI
 

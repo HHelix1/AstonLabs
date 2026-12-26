@@ -47,6 +47,7 @@ class UserControllerTest {
         userRepository.deleteAll();
     }
 
+
     @Test
     @DisplayName("Swagger публикует OpenAPI-документацию")
     void openApiDocumentationIsAvailable() throws Exception {
