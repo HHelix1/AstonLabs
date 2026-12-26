@@ -8,9 +8,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
-/**
- * Реализует публикацию событий пользователей в Kafka после фиксации транзакции.
- */
 @Component
 public class KafkaUserEventPublisher implements UserEventPublisher {
     private static final Logger logger = LoggerFactory.getLogger(KafkaUserEventPublisher.class);
@@ -18,12 +15,6 @@ public class KafkaUserEventPublisher implements UserEventPublisher {
     private final KafkaTemplate<String, UserEvent> kafkaTemplate;
     private final String topic;
 
-    /**
-     * Создаёт Kafka-публикатор.
-     *
-     * @param kafkaTemplate шаблон отправки Kafka-сообщений
-     * @param topic имя топика для событий пользователей
-     */
     public KafkaUserEventPublisher(
             KafkaTemplate<String, UserEvent> kafkaTemplate,
             @Value("${app.kafka.user-events-topic:user-events}") String topic
@@ -32,11 +23,6 @@ public class KafkaUserEventPublisher implements UserEventPublisher {
         this.topic = topic;
     }
 
-    /**
-     * Отправляет событие в Kafka. При активной транзакции отправка выполняется после commit.
-     *
-     * @param event событие о создании или удалении пользователя
-     */
     @Override
     public void publish(UserEvent event) {
         Runnable send = () -> kafkaTemplate.send(topic, event.email(), event)

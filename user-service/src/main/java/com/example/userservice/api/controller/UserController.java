@@ -22,9 +22,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-/**
- * REST-контроллер для управления пользователями.
- */
 @RestController
 @RequestMapping("/api/users")
 @Tag(name = "Пользователи", description = "Создание, получение, изменение и удаление пользователей")
